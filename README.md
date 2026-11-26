@@ -73,7 +73,7 @@ How I read it:
 
 1. **Memorisation, steps 0 to about 1,000.** Train loss collapses. The excluded loss is as low as the train loss (1e-3 at step 1,000), so the model does not need the key frequencies yet: it is memorising. Weight norm grows to its peak.
 2. **Circuit formation, about 1,000 to 4,500.** Train accuracy is already 100% and test accuracy creeps from 2% at step 1,000 to 21% at step 4,000. Underneath, the excluded loss climbs from 1e-3 to above 10, meaning the model now depends on the Fourier circuit to fit its own training data. The restricted loss falls from 3.4 to under 0.1, so the circuit alone already generalises. The full model's test loss stays high because the memorised part is still there, adding noise to the logits.
-3. **Cleanup, about 4,500 to 7,000.** Weight decay removes the memorised part. Weight norm drops fastest here and the test loss falls by five orders of magnitude. The phases line up with the paper. The step counts differ, which I'd expect from a different seed and initialisation.
+3. **Cleanup, about 4,500 to 7,000.** Weight decay removes the memorised part. Weight norm drops fastest here, and the test loss falls from 4.6 at step 4,500 to 2.6e-7 at step 7,000. The phases line up with the paper. The step counts differ, which I'd expect from a different seed and initialisation.
 
 My reading of phase 2 follows the paper. The measurements show both losses moving, but they don't prove the order is causal. I haven't run the paper's other checks (for example, removing the memorised component on purpose and seeing whether grokking moves earlier).
 
